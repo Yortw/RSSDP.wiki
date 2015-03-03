@@ -1,3 +1,3 @@
 Welcome to the RSSDP wiki!
 
-Sorry, we're light on documentation here at the moment so see our [readme](https://github.com/Yortw/RSSDP/blob/master/LICENSE.md) or try the [FAQ](https://github.com/Yortw/RSSDP/wiki/Frequently-Asked-Questions). Between the readme and the IntelliSense comments in the code you should be able to get started. The repository also contains a [sample app](https://github.com/Yortw/RSSDP/tree/master/src/Main/Rssdp.Samples).
+Sorry, we're light on documentation here at the moment so see our [readme](https://github.com/Yortw/RSSDP/blob/master/README.md) or try the [FAQ](https://github.com/Yortw/RSSDP/wiki/Frequently-Asked-Questions). Between the readme and the IntelliSense comments in the code you should be able to get started. The repository also contains a [sample app](https://github.com/Yortw/RSSDP/tree/master/src/Main/Rssdp.Samples).
