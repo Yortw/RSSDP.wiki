@@ -22,3 +22,6 @@ Almost all the code for locating and publishing devices is portable, but a small
 * Use dependency injection, this is usually a good idea anyway. Create the instances in your platform specific projects and pass them to your PCL code via the base class type. While not required, we suggest doing this with an IoC container. If you use a container you can even just register the type in the platform project, and the instance won't be created until your code requests it anyway. There really is no harm here.
 
 * You could create your own instance class (inherit from the base class) with a constructor that takes an ISocketFactory implementation. Unfortunately the socket factory implementations really are platform specific, so while you can now create your concrete type from your PCL code you still need to 'inject' the socket instance... so you might as well have gone with option 1.
+
+* You could use the [Bait and Switch technique](http://log.paulbetts.org/the-bait-and-switch-pcl-trick/). Had we known about this when we first created RSSDP we might have done this ourselves, but we didn't and we haven't yet. This technique would be fairly to implement yourself though. 
+
