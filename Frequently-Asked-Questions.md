@@ -21,21 +21,21 @@ Also see the next section, as that may help too.
 
 In a system with multiple network adapters, sometimes an 'incorrect' adapter is bound instead of the one you'd expect. For example, rather than using your WiFi network, the system might pick a VPN adapter etc. In this case packets are sent/received on the network and you often get no responses, or unexpected/incorrect responses. To solve this you can manualyl specify an IP by passing it to the constructor of a SsdpCommunicationsServer instance, then passing that instance to the publisher/locator instance. For example, the following code forces the locator instance to bind to the network adapter using the address 192.168.1.99;
 
-`c#
-var locator = new SsdpDeviceLocator(
+```c#
+   var locator = new SsdpDeviceLocator(
     new Rssdp.Infrastructure.SsdpCommunicationsServer(
         new Rssdp.SocketFactory("192.168.1.99")
     ));
-`
+```
 
 You can also try writing your own code to pick the best adapter automatically. Sometimes a manual implementation works better than the .Net system. Suggested code below (though it may need tweaking for production);
 
-`c#
-   public string GetLocalIpAddress()
-   {
-      UnicastIPAddressInformation mostSuitableIp = null;
-      var networkInterfaces = NetworkInterface.GetAllNetworkInterfaces();
-
+```c#
+    public string GetLocalIpAddress()
+    {
+        UnicastIPAddressInformation mostSuitableIp = null;
+        var networkInterfaces = NetworkInterface.GetAllNetworkInterfaces();
+        
         foreach (var network in networkInterfaces)
         {
             if (network.OperationalStatus != OperationalStatus.Up)
@@ -77,7 +77,7 @@ You can also try writing your own code to pick the best adapter automatically. S
             ? mostSuitableIp.Address.ToString()
             : "";
     }
-`
+```
 
 ## I can't create an SsdpDeviceLocator or SsdpDevicePublisher instance in my PCL - Why Not?
 
