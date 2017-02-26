@@ -86,3 +86,28 @@ This *shouldn't* be a problem with the latest package versions, as we now implem
 * Use dependency injection, this is usually a good idea anyway. Create the instances in your platform specific projects and pass them to your PCL code via the base class type. While not required, we suggest doing this with an IoC container. If you use a container you can even just register the type in the platform project, and the instance won't be created until your code requests it anyway. There really is no harm here.
 
 * You could create your own instance class (inherit from the base class) with a constructor that takes an ISocketFactory implementation. Unfortunately the socket factory implementations really are platform specific, so while you can now create your concrete type from your PCL code you still need to 'inject' the socket instance... so you might as well have gone with option 1.
+
+# Using the Nuget package with UWP
+Make sure the UWP runtime for your project is at least version 5.2.2, and the package should work fine without any other modifications. If you use an earlier runtime you may get compilation errors about multiple targets for some assemblies used by the runtime.
+
+*IF* you get an error like the following;
+```
+Could not load file or assembly 'System.Runtime.InteropServices.RuntimeInformation, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. The system cannot find the file specified.
+```
+then edit your project.json and add the following to the 'dependencies' section;
+```
+"System.Runtime.InteropServices.RuntimeInformation": "4.0"
+```
+Alternatively, add the System.Runtime.InteropServices.RuntimeInformation package via the Nuget UI.
+
+# How do I use RSSDP over IPv6 instead of IPv4 (the default)?
+Create your publisher or locator object passing a local IP address, and ensure that address is an IPv6 one. RSSDP will detect that it was given a local IPv6 address and will use the IPv6 broadcast addresses et. When publishing devices, ensure any URL's that contain IP addresses also use the IPv6 version.
+
+**IPv6 is *NOT* supported on WPSL or WinRT (UWP *IS* supported)**
+
+Sample code for creating publisher/locator for use with IPv6 networks;
+```C#
+var devicePublisher = new SsdpDevicePublisher(IPAddress.IPv6Any.ToString());
+var devicePublisher = new SsdpDevicePublisher("fe80::dc06:c198:7078:afdd");
+var deviceLocator = new SsdpDeviceLocator("fe80::dc06:c198:7078:afdd");
+```
