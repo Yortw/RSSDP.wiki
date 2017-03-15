@@ -111,3 +111,6 @@ var devicePublisher = new SsdpDevicePublisher(IPAddress.IPv6Any.ToString());
 var devicePublisher = new SsdpDevicePublisher("fe80::dc06:c198:7078:afdd");
 var deviceLocator = new SsdpDeviceLocator("fe80::dc06:c198:7078:afdd");
 ```
+
+# Strong Naming
+Need strong-naming? Use the [assembly strong naming toolkit](https://www.nuget.org/packages/Nivot.StrongNaming/1.0.4.2).
