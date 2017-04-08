@@ -114,3 +114,6 @@ var deviceLocator = new SsdpDeviceLocator("fe80::dc06:c198:7078:afdd");
 
 # Strong Naming
 Need strong-naming? Use the [assembly strong naming toolkit](https://www.nuget.org/packages/Nivot.StrongNaming/1.0.4.2).
+
+# Can I use this with Yeelight devices?
+No. Yeelight doesn't actually use SSDP, it uses a custom system based on SSDP but the two are not compatible. For (a little) more information, see [Issue #56](https://github.com/Yortw/RSSDP/issues/56) 
