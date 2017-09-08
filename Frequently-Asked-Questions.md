@@ -117,3 +117,9 @@ Need strong-naming? Use the [assembly strong naming toolkit](https://www.nuget.o
 
 # Can I use this with Yeelight devices?
 No. Yeelight doesn't actually use SSDP, it uses a custom system based on SSDP but the two are not compatible. For (a little) more information, see [Issue #56](https://github.com/Yortw/RSSDP/issues/56) 
+
+## How Can I Create The Device Description Document (XML) I Need To Publish The Device?
+
+Create an *SsdpRootDevice* instance and set the properties (device type, model, serial number, device id etc) on it to the values you want in the XML. Once done, call the *ToDescriptionDocument* method of that instance and it will generate the required XML and return it as a string.
+
+You can also create a *Upnp10DeviceValidator* instance and pass your SsdpRootDevice instance to the *GetValidationErrors* method and it will tell you if you've missed a required property or set an invalid value.
