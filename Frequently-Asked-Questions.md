@@ -87,7 +87,7 @@ This *shouldn't* be a problem with the latest package versions, as we now implem
 
 * You could create your own instance class (inherit from the base class) with a constructor that takes an ISocketFactory implementation. Unfortunately the socket factory implementations really are platform specific, so while you can now create your concrete type from your PCL code you still need to 'inject' the socket instance... so you might as well have gone with option 1.
 
-# Using the Nuget package with UWP
+## Using the Nuget package with UWP
 Make sure the UWP runtime for your project is at least version 5.2.2, and the package should work fine without any other modifications. If you use an earlier runtime you may get compilation errors about multiple targets for some assemblies used by the runtime.
 
 *IF* you get an error like the following;
@@ -100,7 +100,7 @@ then edit your project.json and add the following to the 'dependencies' section;
 ```
 Alternatively, add the System.Runtime.InteropServices.RuntimeInformation package via the Nuget UI.
 
-# How do I use RSSDP over IPv6 instead of IPv4 (the default)?
+## How do I use RSSDP over IPv6 instead of IPv4 (the default)?
 Create your publisher or locator object passing a local IP address, and ensure that address is an IPv6 one. RSSDP will detect that it was given a local IPv6 address and will use the IPv6 broadcast addresses et. When publishing devices, ensure any URL's that contain IP addresses also use the IPv6 version.
 
 **IPv6 is *NOT* supported on WPSL or WinRT (UWP *IS* supported)**
@@ -112,7 +112,7 @@ var devicePublisher = new SsdpDevicePublisher("fe80::dc06:c198:7078:afdd");
 var deviceLocator = new SsdpDeviceLocator("fe80::dc06:c198:7078:afdd");
 ```
 
-# Strong Naming
+## Strong Naming
 Need strong-naming? Use the [assembly strong naming toolkit](https://www.nuget.org/packages/Nivot.StrongNaming/1.0.4.2).
 
 # Can I use this with Yeelight devices?
