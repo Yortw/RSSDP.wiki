@@ -11,6 +11,8 @@ We're not experts in what Windows Explorer does or doesn't do, but we have notic
 
 * Try explicitly refreshing the network node in the Windows Explorer view.
 
+* Make sure the address used to publish your device is **NOT** *localhost* - using localhost definitely won't work if the device is published from another machine, and usually doesn't work even if the publisher is locally hosted. Ensure the published address uses a public IP address or DNS name for the device it's published from.
+
 ## I get notifications but no search results, why?
 
 The most likely cause is the local port you have specified for use by the device locator is in use by another application or service. This is particularly common when port 1900 is used. This is the port reserved for SSDP broadcasts and is often chosen by people for their unicast search port as well. Unfortunately, at least on Windows, if something else (like the Windows SSDP service) has that port open then the search responses sent to that unicast port may be swallowed before reaching your application. Our suggestion is NOT to specify a local port for the device locator, allow the system to choose an unused port to avoid conflicts.
