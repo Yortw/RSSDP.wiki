@@ -1,5 +1,9 @@
 # Frequently Asked Questions
 
+## This doesn't show all devices/"IP Addresses" on my network?
+No, it won't. This is a misunderstanding.
+RSSDP is an implementation of SSDP - Simple-Service-Discovery-Protocol. It finds services (and their host devices) that advertise themselves using SSDP, it doesn't find devices that don't support that protocol. While any device *could* support SSDP, it's typically supported by routers and media devices. If your device says it supports UPNP or "Universal Plug and Play" then there's a good chance it supports SSDP. However, this library won't just map every PC/printer/phone/device on your network, that's not what it's for.
+
 ## Why doesn't my device show in Windows Explorer?
 We're not experts in what Windows Explorer does or doesn't do, but we have noticed a few issues with regards to getting devices published by RSSDP to show in it's network area. 
 
@@ -114,6 +118,13 @@ var devicePublisher = new SsdpDevicePublisher("fe80::dc06:c198:7078:afdd");
 var deviceLocator = new SsdpDeviceLocator("fe80::dc06:c198:7078:afdd");
 ```
 
+## I don't see bye-bye notifications?
+A few things to note:
+
+* Not all devices support notifications in the first place, so these may not be implemented by your device.
+* Even devices that support bye-bye notifications will only send them when they are "gracefully shutdown", if the device loses power, does an unexpected restart, blue screens/kernel panics, or crashes etc. then it never gets the chance to send the bye-byte notification. Make sure you're shutting down the device properly when testing.
+* If you're publishing a device with RSSDP and want to send bye-bye notifications you must *remove* the device from the publisher to cause the notification to be sent. Merely disposing the publisher or letting it get garbage collected won't send the notification. We recommend removing all root devices from the publisher as part of your shutdown logic.
+
 ## Strong Naming
 Need strong-naming? Use the [assembly strong naming toolkit](https://www.nuget.org/packages/Nivot.StrongNaming/1.0.4.2).
 
@@ -121,7 +132,10 @@ Need strong-naming? Use the [assembly strong naming toolkit](https://www.nuget.o
 No. Yeelight doesn't actually use SSDP, it uses a custom system based on SSDP but the two are not compatible. For (a little) more information, see [Issue #56](https://github.com/Yortw/RSSDP/issues/56) 
 
 ## How Can I Create The Device Description Document (XML) I Need To Publish The Device?
-
 Create an *SsdpRootDevice* instance and set the properties (device type, model, serial number, device id etc) on it to the values you want in the XML. Once done, call the *ToDescriptionDocument* method of that instance and it will generate the required XML and return it as a string.
 
 You can also create a *Upnp10DeviceValidator* instance and pass your SsdpRootDevice instance to the *GetValidationErrors* method and it will tell you if you've missed a required property or set an invalid value.
+
+## How do I "serve" the device description document?
+You need to serve the document using HTTP (and/or HTTPS with a trusted cert), which means some kind of web server. This is not functionality provided by RSSDP. You could use ASP .Net (Core), IIS, Nancy, Kestrel or pretty much any other web framework/server. The sample app uses HttpListener from the .Net desktop framework, though that is not available on all platforms and may or may not be suitable for production depending on your needs.
+You need to server the DDD from the URL specified by the SddpRootDevice.Location property on the device object being published, so long as the document is retrievable from that URL by clients the system should work. This means your publisher doesn't even need to be in the same project/process as the service itself.
